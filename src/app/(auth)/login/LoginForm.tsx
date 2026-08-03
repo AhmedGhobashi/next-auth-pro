@@ -1,30 +1,64 @@
-import React from 'react'
+'use client';
+import { useState } from 'react'
 import { FaGithub } from 'react-icons/fa'
 import { FcGoogle } from 'react-icons/fc'
 import { IoMdLogIn } from 'react-icons/io'
+import { LoginSchema } from '../../../utils/validationSchemas';
+import Alert from '../../../components/Alert';
+import Spinner from '../../../components/Spinner';
+import { loginAction } from '../../../actions/auth.action'
 
 const LoginForm = () => {
+    const [email, setEmail]= useState ("");
+    const [password, setPassword]= useState("");
+    const [clientError, setClientError]= useState("");
+    const [loading, setLoading]= useState(false);
+
+    const [serverError, setServerError]= useState("");
+    const [serverSuccess, setServerSuccess]= useState("");
+
+    
+
+    const handleSubmit =( e: React.FormEvent)=>{
+        e.preventDefault();
+
+        const validation = LoginSchema.safeParse({email,password});
+        if(!validation.success){
+            return setClientError(validation.error.issues[0].message);
+        }
+        loginAction({email, password} as any).then((result)=>{
+            if(result?.error) setServerError(result.error)
+            if(result?.success) setServerSuccess(result.success)
+        })  
+        setEmail("");
+        setPassword("");
+        setClientError("");
+
+    }
+
   return (
-    <form>
+    <form onSubmit={handleSubmit}>
         <div className='flex flex-col mb-3'>
             <label htmlFor='email' className='p-1 text-slate-500 font-bold'>
                 Email:
             </label>
-            <input type= "email" id='email' className='border border-slate-500 px-2 py-1 rounded-lg text-xl' />
+            <input type= "email" id='email' value={email} onChange={(e)=> setEmail(e.target.value)} className='border border-slate-500 px-2 py-1 rounded-lg text-xl' />
         </div>
 
         <div className='flex flex-col mb-3'>
             <label htmlFor='password' className='p-1 text-slate-500 font-bold'>
                 Password:
             </label>
-            <input type="password" id='password' className='border border-slate-500 px-2 py-1 rounded-lg text-xl' />
+            <input type="password" id='password' value={password} onChange={(e)=> setPassword(e.target.value)}  className='border border-slate-500 px-2 py-1 rounded-lg text-xl' />
         </div>
-
+        {(clientError||serverError) && <Alert type="error" message={(clientError || serverError)}/> }
+        {(serverSuccess) && <Alert type="success" message={( serverSuccess)}/> }
         <button 
+        disabled={loading}
         type="submit" 
-        className='w-full flex justify-center items-center bg-slate-800 hover:bg-slate-700 text-white font-bold py-2 rounded-lg transition-colors'
+        className=' disabled:bg-gray-300 w-full flex justify-center items-center bg-slate-800 hover:bg-slate-700 text-white font-bold py-2 rounded-lg transition-colors'
       >
-        <IoMdLogIn className='me-2 text-2xl' /> Login
+        {loading ? <Spinner/> : <><IoMdLogIn className='me-2 text-2xl' /> Login</>}
       </button>
 
         <div className='flex items-center justify-center gap-6 mt-6'>
