@@ -29,23 +29,31 @@ const RegisterForm = () => {
             if(!validation.success){
                 return setClientError(validation.error.issues[0].message);
             }
+            setLoading(true);
             registerAction({email, password, name} as any).then((result)=>{
-                if(result?.error) setServerError(result.error)
-                if(result?.success) setServerSuccess(result.success)
-            })  
-            setName("")
-            setEmail("");
-            setPassword("");
-            setClientError("");
-    
+                if(result.success){
+                    setName("")
+                    setEmail("");
+                    setPassword("");
+                    setClientError("");
+                    setServerError("")
+                    setServerSuccess(result.message);
+                }
+
+                if(!result.success){
+                    setServerSuccess("")
+                    setServerError(result.message)
+                }
+            })
+            setLoading(false);  
         }
   return (
     <form onSubmit={handleSubmit}>
         <div className='flex flex-col mb-3'>
-            <label htmlFor='username' className='p-1 text-slate-500 font-bold'>
+            <label htmlFor='name' className='p-1 text-slate-500 font-bold'>
                 Username:
             </label>
-            <input type= "text" id='username' className='border border-slate-500 px-2 py-1 rounded-lg text-xl' value={name} onChange={(e)=> setName(e.target.value)} />
+            <input disabled={loading} type= "text" id='name' className='border border-slate-500 px-2 py-1 rounded-lg text-xl' value={name} onChange={(e)=> setName(e.target.value)} />
         </div>
 
 
@@ -53,7 +61,7 @@ const RegisterForm = () => {
             <label htmlFor='email' className='p-1 text-slate-500 font-bold'>
                 Email:
             </label>
-            <input type= "email" id='email' className='border border-slate-500 px-2 py-1 rounded-lg text-xl' value={email} onChange={(e)=> setEmail(e.target.value)} />
+            <input disabled={loading} type= "email" id='email' className='border border-slate-500 px-2 py-1 rounded-lg text-xl' value={email} onChange={(e)=> setEmail(e.target.value)} />
         </div>
 
         <div className='flex flex-col mb-3'>
@@ -61,7 +69,7 @@ const RegisterForm = () => {
                 Password:
             </label>
             <input type="password" id='password' className='border border-slate-500 px-2 py-1 rounded-lg text-xl'  
-            value={password} onChange={(e)=> setPassword(e.target.value)}/>
+            value={password} onChange={(e)=> setPassword(e.target.value)} disabled={loading}/>
         </div>
 
         {(clientError||serverError) && <Alert type="error" message={(clientError || serverError)}/> }

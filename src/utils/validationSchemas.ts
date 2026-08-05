@@ -12,8 +12,8 @@ export const LoginSchema = z.object({
 
 
 export const RegisterSchema = z.object({
-  name:z.string(
-  ).min(2 ,{message: "name must be at least 2 characters long"}),
+  name:z
+    .string().min(2 ,{message: "name must be at least 2 characters long"}),
   email: z
     .string()
     .min(3, "Email is required")
