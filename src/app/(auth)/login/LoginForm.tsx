@@ -19,23 +19,41 @@ const LoginForm = () => {
 
     
 
-    const handleSubmit =( e: React.FormEvent)=>{
+    const handleSubmit = async ( e: React.FormEvent)=>{
         e.preventDefault();
+         
+         setClientError("");
+         setServerError("");
 
         const validation = LoginSchema.safeParse({email,password});
         if(!validation.success){
             return setClientError(validation.error.issues[0].message);
         }
-        loginAction({email, password} as any).then((result)=>{
-            if(result?.error) setServerError(result.error)
-            if(result?.success) setServerSuccess(result.success)
-        })  
-        setEmail("");
-        setPassword("");
-        setClientError("");
+         setLoading(true)
+        try{
+           
+             const result = await loginAction({email, password}  as any )
+            if(result?.success){
+                    setEmail("");
+                    setPassword("");
+                    setServerSuccess(typeof result.message === 'string' ? result.message : "Logged in successfully!");
+                    
+                }
+                else if (result && !result.success) {
+                setServerError(result.message || "Failed to log in");
+            }
+                
+             
 
+        } catch(error){
+            console.log (error);
+            setServerError("An unexpected error occurred");
+        }
+        finally{
+            setLoading(false); 
+        }
+        
     }
-
   return (
     <form onSubmit={handleSubmit}>
         <div className='flex flex-col mb-3'>
