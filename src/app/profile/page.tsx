@@ -7,6 +7,7 @@ const ProfilePage = async() => {
   return (
     <div>
       {session && <>
+      <p>{JSON.stringify(session)}</p>
         <h1> welcome {session?.user?.name} to your profile </h1>
         
       <form action={logoutAction}>

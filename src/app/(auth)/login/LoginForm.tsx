@@ -1,12 +1,11 @@
 'use client';
 import { useState } from 'react'
-import { FaGithub } from 'react-icons/fa'
-import { FcGoogle } from 'react-icons/fc'
 import { IoMdLogIn } from 'react-icons/io'
 import { LoginSchema } from '../../../utils/validationSchemas';
 import Alert from '../../../components/Alert';
 import Spinner from '../../../components/Spinner';
 import { loginAction } from '../../../actions/auth.action'
+import SocialProviders from '@/components/SocialProviders';
 
 const LoginForm = () => {
     const [email, setEmail]= useState ("");
@@ -79,16 +78,8 @@ const LoginForm = () => {
         {loading ? <Spinner/> : <><IoMdLogIn className='me-2 text-2xl' /> Login</>}
       </button>
 
-        <div className='flex items-center justify-center gap-6 mt-6'>
-            <div className='flex  justify-center border bg-blue-100 hover:bg-blue-200 rounded-lg px-2 py-2 cursor-pointer w-1/2 items-center '>
-                <FcGoogle className='text-4xl'/>
-            </div>
-
-             <div className='  flex justify-center border bg-blue-100 hover:bg-blue-200 rounded-lg px-2 py-2 cursor-pointer w-1/2 items-center '>
-                <FaGithub className='text-4xl'/>
-            </div>
-        </div>
-
+      <SocialProviders />
+       
 
     </form>
   )

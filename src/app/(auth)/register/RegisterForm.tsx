@@ -7,6 +7,7 @@ import { RegisterSchema } from '@/utils/validationSchemas';
 import { registerAction } from '@/actions/auth.action';
 import Alert from '@/components/Alert';
 import Spinner from '@/components/Spinner';
+import SocialProviders from '@/components/SocialProviders';
 
 const RegisterForm = () => {
 
@@ -82,16 +83,7 @@ const RegisterForm = () => {
         {loading ?<Spinner /> :<><BsPersonPlus className='me-2 text-2xl' /> Register</> }
       </button>
 
-        <div className='flex items-center justify-center gap-6 mt-6'>
-            <div className='flex  justify-center border bg-blue-100 hover:bg-blue-200 rounded-lg px-2 py-2 cursor-pointer w-1/2 items-center '>
-                <FcGoogle className='text-4xl'/>
-            </div>
-
-             <div className='  flex justify-center border bg-blue-100 hover:bg-blue-200 rounded-lg px-2 py-2 cursor-pointer w-1/2 items-center '>
-                <FaGithub className='text-4xl'/>
-            </div>
-        </div>
-
+      <SocialProviders />
 
     </form>
   )
